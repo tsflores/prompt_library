@@ -16,12 +16,12 @@ const PORT = process.env.PORT || 5157;
 app.set('trust proxy', 1);
 
 // Optional: Force HTTPS redirect
-// app.use((req, res, next) => {
-//     if (req.header('x-forwarded-proto') !== 'https') {
-//         return res.redirect(`https://${req.header('host')}${req.url}`);
-//     }
-//     next();
-// });
+app.use((req, res, next) => {
+    if (req.header('x-forwarded-proto') !== 'https') {
+        return res.redirect(`https://${req.header('host')}${req.url}`);
+    }
+    next();
+});
 
 // CORS middleware - must come before routes
 app.use((req, res, next) => {
